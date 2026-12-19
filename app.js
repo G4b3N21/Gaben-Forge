@@ -317,7 +317,6 @@ function assignPlayer(roundKey, memberId, lane) {
     saveState();
     render();
   }
-}
 
 function toggleLockPlayer(roundKey, lane, memberId) {
   const r = state.rounds[roundKey];
