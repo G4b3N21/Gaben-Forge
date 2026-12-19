@@ -1,9 +1,9 @@
-const CACHE_NAME = 'gaben-forge-v1';
+const CACHE_NAME = 'gaben-forge-v8';
 const ASSETS = [
   './',
   './index.html',
-  './simulator.js?v=2',
-  './app.js?v=2',
+  './simulator.js?v=8',
+  './app.js?v=8',
   './manifest.json',
   './ikon.jpg'
 ];
