@@ -1,0 +1,22 @@
+{
+  "name": "Gaben Forge",
+  "short_name": "Gaben Forge",
+  "description": "Hero Wars: Alliance Guild Clash Tactical Simulator & Optimizer",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0B0B0F",
+  "theme_color": "#0B0B0F",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "ikon.jpg",
+      "sizes": "192x192",
+      "type": "image/jpeg"
+    },
+    {
+      "src": "ikon.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg"
+    }
+  ]
+}
