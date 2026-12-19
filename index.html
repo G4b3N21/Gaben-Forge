@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Gaben Forge">
+  <meta name="theme-color" content="#0B0B0F">
+  <link rel="apple-touch-icon" href="ikon.jpg">
+  <link rel="icon" type="image/jpeg" href="ikon.jpg">
+  <link rel="manifest" href="manifest.json">
+  <title>Gaben Forge</title>
+  <style>
+    :root {
+      --bg: #0B0B0F;
+      --card: #13131A;
+      --card-alt: #191923;
+      --border: #262636;
+      --border-glow: rgba(168, 85, 247, 0.45);
+      --text: #F1F5F9;
+      --muted: #8E92A4;
+      --accent: #A855F7;
+      --accent-dark: #7E22CE;
+      --accent-soft: rgba(168, 85, 247, 0.14);
+      --amber: #F59E0B;
+      --amber-bg: rgba(245, 158, 11, 0.15);
+      --slate-blue: #38BDF8;
+      --slate-blue-bg: rgba(56, 189, 248, 0.14);
+      --win: #34D399;
+      --lose: #F87171;
+      --warn: #F59E0B;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0; padding: 0;
+      background: var(--bg); color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 14px; line-height: 1.4;
+      padding-bottom: 72px; /* Hely az alsó gyűjtő fióknak */
+    }
+    header {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 14px;
+      position: sticky; top: 0; z-index: 20;
+    }
+    .top-bar {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 10px;
+    }
+    .app-title {
+      font-size: 21px; font-weight: 800; letter-spacing: 0.3px;
+      display: flex; align-items: center; gap: 6px;
+      color: var(--text);
+    }
+    .app-title span { color: var(--accent); }
+    .week-row {
+      display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted);
+      margin-top: 2px;
+    }
+    .week-row input {
+      background: var(--bg); border: 1px solid var(--border); color: var(--text);
+      padding: 3px 7px; border-radius: 6px; width: 105px; font-size: 12px;
+    }
+    .btn {
+      background: var(--card-alt); color: var(--text);
+      border: 1px solid var(--border); border-radius: 9px;
+      padding: 7px 12px; font-size: 13px; font-weight: 600;
+      cursor: pointer; position: relative;
+      transition: all 0.15s ease;
+    }
+    .btn:active { opacity: 0.8; transform: scale(0.98); }
+    /* Brain stílusú finom lila keretes kiemelő gomb */
+    .btn-accent {
+      background: var(--accent-soft);
+      border: 1.5px solid var(--accent);
+      color: #E9D5FF;
+      box-shadow: 0 0 10px rgba(168, 85, 247, 0.15);
+    }
+    .btn-amber {
+      background: var(--amber-bg); border: 1px solid rgba(245, 158, 11, 0.5); color: var(--amber);
+    }
+    .btn-blue {
+      background: var(--slate-blue-bg); border: 1px solid rgba(56, 189, 248, 0.45); color: var(--slate-blue);
+    }
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.12); border: 1px solid rgba(239, 68, 68, 0.45); color: #FCA5A5;
+    }
+    .btn-sm { padding: 4px 8px; font-size: 11px; border-radius: 7px; }
+    .btn-xs { padding: 2px 5px; font-size: 11px; border-radius: 5px; }
+    .badge-dot {
+      position: absolute; top: -4px; right: -4px;
+      width: 10px; height: 10px; border-radius: 50%;
+      background: var(--amber); display: none;
+    }
+    .export-banner {
+      background: var(--amber-bg); border-bottom: 1px solid var(--amber);
+      color: #FCD34D; padding: 8px 14px; font-size: 12px;
+      display: none; justify-content: space-between; align-items: center;
+    }
+    .nav-row {
+      display: grid; gap: 6px; margin-bottom: 6px;
+    }
+    .nav-row.rounds { grid-template-columns: repeat(5, 1fr); }
+    .nav-row.tools { grid-template-columns: repeat(3, 1fr); margin-bottom: 0; }
+    .tab-btn {
+      background: var(--bg); color: var(--muted);
+      border: 1px solid var(--border); border-radius: 9px;
+      padding: 7px 4px; font-size: 12px; font-weight: 600;
+      text-align: center; cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn.active {
+      background: var(--accent-soft);
+      color: #F3E8FF;
+      border: 1.5px solid var(--accent);
+      box-shadow: 0 0 8px rgba(168, 85, 247, 0.18);
+    }
+    main { padding: 10px; max-width: 960px; margin: 0 auto; }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 11px; margin-bottom: 10px;
+    }
+    .card-header {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 8px; padding-bottom: 6px; border-bottom: 1px solid var(--border);
+    }
+    .card-title { font-weight: 700; font-size: 15px; color: var(--accent); }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    
+    /* KÉT OSZLOPOS SÁV NÉZET (Saját vs Ellenfél mobilon is egymás mellett) */
+    .lane-vs-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      align-items: start;
+    }
+    .lane-box {
+      background: var(--card-alt); border: 1px solid var(--border);
+      border-radius: 10px; padding: 8px; margin-bottom: 10px;
+    }
+    .lane-header {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 6px; font-weight: 700;
+    }
+    .lane-stats {
+      font-size: 11px; color: var(--muted); margin-bottom: 8px;
+      display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
+    }
+    .tag-blue {
+      background: var(--slate-blue-bg); color: var(--slate-blue);
+      padding: 1px 6px; border-radius: 4px; font-weight: 600; font-size: 10px;
+    }
+    .tag-amber {
+      background: var(--amber-bg); color: var(--amber);
+      padding: 1px 6px; border-radius: 4px; font-weight: 700; font-size: 10px;
+    }
+    .diff-badge {
+      padding: 2px 7px; border-radius: 5px; font-weight: 700; font-size: 11px;
+    }
+    .diff-win { background: rgba(52, 211, 153, 0.16); color: var(--win); border: 1px solid rgba(52, 211, 153, 0.35); }
+    .diff-lose { background: rgba(248, 113, 113, 0.16); color: var(--lose); border: 1px solid rgba(248, 113, 113, 0.35); }
+
+    /* KOMPAKT KÉT OSZLOPOS JÁTÉKOS KÁRTYA */
+    .player-row {
+      display: flex; flex-direction: column;
+      padding: 5px 6px; background: var(--bg); border: 1px solid var(--border);
+      border-radius: 7px; margin-bottom: 4px; font-size: 11px; gap: 3px;
+    }
+    .player-row.is-locked {
+      border-color: rgba(245, 158, 11, 0.6);
+      background: rgba(245, 158, 11, 0.06);
+    }
+    .player-top-line {
+      display: flex; justify-content: space-between; align-items: center; gap: 3px;
+    }
+    .player-name-trunc {
+      font-weight: 600; color: var(--text);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      min-width: 0; flex: 1;
+    }
+    .player-sub {
+      font-size: 10px; color: var(--muted);
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .player-actions { display: flex; gap: 2px; flex-shrink: 0; align-items: center; }
+
+    /* ALSÓ ÖSSZECSUKHATÓ GYŰJTŐ (BENCH / POOL) */
+    .bench-drawer {
+      position: fixed; bottom: 0; left: 0; right: 0;
+      background: var(--card); border-top: 1.5px solid var(--accent);
+      z-index: 30; box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.7);
+      transition: transform 0.2s ease;
+    }
+    .bench-bar {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 10px 14px; cursor: pointer; font-weight: 700; font-size: 13px;
+    }
+    .bench-content {
+      max-height: 45vh; overflow-y: auto; padding: 0 12px 14px;
+      display: none; border-top: 1px solid var(--border);
+    }
+    .bench-drawer.open .bench-content { display: block; }
+    .bench-item {
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: 8px; padding: 7px 9px; margin-top: 6px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .bench-assign-btns {
+      display: flex; gap: 4px; margin-top: 6px; width: 100%;
+    }
+    .bench-assign-btns .btn { flex: 1; text-align: center; padding: 5px; font-size: 11px; }
+
+    input[type="text"], select, textarea {
+      width: 100%; background: var(--bg); color: var(--text);
+      border: 1px solid var(--border); border-radius: 8px;
+      padding: 8px; font-size: 13px; font-family: inherit;
+    }
+    input[type="text"]:focus, select:focus, textarea:focus {
+      outline: none; border-color: var(--accent);
+    }
+    textarea { resize: vertical; min-height: 110px; }
+    label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; margin-top: 8px; }
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.85);
+      display: none; justify-content: center; align-items: center;
+      padding: 14px; z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 16px; width: 100%; max-width: 520px;
+      max-height: 88vh; overflow-y: auto;
+    }
+    .modal-header {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 12px; border-bottom: 1px solid var(--border); padding-bottom: 8px;
+    }
+    .modal-title { font-size: 16px; font-weight: 700; color: var(--accent); }
+    .match-line {
+      padding: 6px 8px; background: var(--bg); border-radius: 6px;
+      margin-bottom: 5px; font-size: 12px; border-left: 3px solid var(--accent);
+    }
+    .match-round {
+      font-weight: 700; color: var(--amber); margin: 10px 0 5px; font-size: 13px;
+    }
+    .sim-metric-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 8px;
+    }
+    .sim-metric-box {
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: 8px; padding: 6px; text-align: center;
+    }
+    .sim-metric-label { font-size: 10px; color: var(--muted); }
+    .sim-metric-val { font-size: 14px; font-weight: 800; margin-top: 2px; }
+  </style>
+</head>
+<body>
+
+  <div id="exportBanner" class="export-banner">
+    <span>⚠️ 25+ changes made since last backup! Export recommended.</span>
+    <button class="btn btn-sm btn-amber" onclick="exportData()">Export Now</button>
+  </div>
+
+  <header>
+    <div class="top-bar">
+      <div>
+        <div class="app-title"><span>Gaben</span> Forge</div>
+        <div class="week-row">
+          <span>Week:</span>
+          <input type="text" id="weekInput" placeholder="21.12.2026" onchange="updateWeek(this.value)">
+        </div>
+      </div>
+      <button class="btn" onclick="openOptionModal()">
+        ⚙️ Option
+        <span id="optionBadge" class="badge-dot"></span>
+      </button>
+    </div>
+
+    <div class="nav-row rounds" id="navRounds">
+      <button class="tab-btn active" data-tab="r1" onclick="switchTab('r1')">Round 1</button>
+      <button class="tab-btn" data-tab="r2" onclick="switchTab('r2')">Round 2</button>
+      <button class="tab-btn" data-tab="r3" onclick="switchTab('r3')">Round 3</button>
+      <button class="tab-btn" data-tab="r4" onclick="switchTab('r4')">Round 4</button>
+      <button class="tab-btn" data-tab="r5" onclick="switchTab('r5')">Round 5</button>
+    </div>
+    <div class="nav-row tools" id="navTools">
+      <button class="tab-btn" data-tab="guilds" onclick="switchTab('guilds')">Guilds</button>
+      <button class="tab-btn" data-tab="results" onclick="switchTab('results')">Results</button>
+      <button class="tab-btn" data-tab="history" onclick="switchTab('history')">History</button>
+    </div>
+  </header>
+
+  <main id="appMain"></main>
+
+  <!-- Option Modal -->
+  <div id="optionModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <span class="modal-title">⚙️ Option & Settings</span>
+        <button class="btn btn-sm" onclick="closeModal('optionModal')">✕</button>
+      </div>
+
+      <div class="card" style="background:var(--card-alt)">
+        <div style="font-weight:700; margin-bottom:6px;">Own Guild Info</div>
+        <label>Guild Name</label>
+        <input type="text" id="optOwnName" placeholder="Ð3VŁ Chilligans">
+        <label>Server</label>
+        <input type="text" id="optOwnServer" placeholder="158">
+        <button class="btn btn-accent" style="margin-top:10px; width:100%;" onclick="saveOwnGuildInfo()">Save</button>
+      </div>
+
+      <div class="card" style="background:var(--card-alt)">
+        <div style="font-weight:700; margin-bottom:6px;">Backup (Export / Import)</div>
+        <div class="grid-2">
+          <button class="btn btn-accent" onclick="exportData()">⬇️ Export JSON</button>
+          <button class="btn" onclick="document.getElementById('importFile').click()">⬆️ Import JSON</button>
+        </div>
+        <input type="file" id="importFile" accept=".json" style="display:none" onchange="importData(event)">
+      </div>
+
+      <div class="card" style="background:var(--card-alt)">
+        <div style="font-weight:700; margin-bottom:6px;">Archive (Last 10 Weeks)</div>
+        <select id="archiveSelect"></select>
+        <button class="btn" style="margin-top:8px; width:100%;" onclick="loadFromArchive()">Load Selected Week</button>
+      </div>
+
+      <button class="btn btn-danger" style="width:100%;" onclick="archiveAndNewWeek()">
+        📦 Close Week (Archive + New Week)
+      </button>
+    </div>
+  </div>
+
+  <!-- Members Modal -->
+  <div id="membersModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <span class="modal-title" id="membersModalTitle">Members</span>
+        <button class="btn btn-sm" onclick="closeModal('membersModal')">✕</button>
+      </div>
+      <div id="membersModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Simulator Modal -->
+  <div id="simModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <span class="modal-title">🧪 Forge Monte Carlo AI</span>
+        <button class="btn btn-sm" onclick="closeModal('simModal')">✕</button>
+      </div>
+      <div id="simModalBody"></div>
+    </div>
+  </div>
+
+  <script src="simulator.js?v=2"></script>
+  <script src="app.js?v=2"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+  </script>
+</body>
+</html>
