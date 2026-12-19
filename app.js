@@ -75,7 +75,7 @@ function fmtNum(n) {
 
 function fmtM(n) {
   const val = n || 0;
-  if (val >= 1000000) return (val / 1000000).toFixed(2) + 'M';
+  if (Math.abs(val) >= 1000000) return (val / 1000000).toFixed(2) + 'M';
   return Math.round(val / 1000) + 'K';
 }
 
